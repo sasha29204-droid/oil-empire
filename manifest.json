@@ -1,0 +1,32 @@
+{
+  "name": "Oil Empire",
+  "short_name": "Oil Empire",
+  "lang": "uk",
+  "description": "Нафтова імперія: качайте нафту, продавайте, наймайте команду і будуйте компанію.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#10161c",
+  "theme_color": "#10161c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
