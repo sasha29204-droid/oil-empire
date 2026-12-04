@@ -22,7 +22,8 @@ jobs:
       - name: Підготувати файли гри
         run: |
           mkdir -p www assets
-          cp index.html three.min.js icon-192.png icon-512.png icon-maskable-512.png www/
+          cp index.html www/
+          cp icon-192.png icon-512.png icon-maskable-512.png www/ || true
           cp icon-only.png assets/icon-only.png
 
       - name: Встановити залежності
@@ -30,6 +31,10 @@ jobs:
 
       - name: Створити Android-проєкт
         run: npx cap add android
+
+      - name: Версія застосунку
+        run: |
+          sed -i 's/versionCode 1/versionCode 95/; s/versionName "1.0"/versionName "0.9.5"/' android/app/build.gradle
 
       - name: Ландшафт і повний екран
         run: |
@@ -50,4 +55,3 @@ jobs:
         with:
           name: oil-empire-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
