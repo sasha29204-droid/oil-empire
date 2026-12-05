@@ -24,7 +24,7 @@ jobs:
           mkdir -p www assets
           cp index.html www/
           cp icon-192.png icon-512.png icon-maskable-512.png www/ || true
-          cp icon-only.png assets/icon-only.png
+          cp icon-only.png icon-foreground.png icon-background.png assets/
 
       - name: Встановити залежності
         run: npm install
@@ -34,12 +34,17 @@ jobs:
 
       - name: Версія застосунку
         run: |
-          sed -i 's/versionCode 1/versionCode 95/; s/versionName "1.0"/versionName "0.9.5"/' android/app/build.gradle
+          sed -i 's/versionCode 1/versionCode 96/; s/versionName "1.0"/versionName "0.9.6"/' android/app/build.gradle
 
       - name: Ландшафт і повний екран
         run: |
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
           sed -i 's#</style>#    <item name="android:windowFullscreen">true</item>\n    </style>#' android/app/src/main/res/values/styles.xml
+
+      - name: Постійний ключ підпису (щоб оновлення встановлювались поверх)
+        run: |
+          mkdir -p ~/.android
+          if [ -f debug.keystore ]; then cp debug.keystore ~/.android/debug.keystore; fi
 
       - name: Іконки
         run: npx capacitor-assets generate --android
