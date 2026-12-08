@@ -1,0 +1,17 @@
+{
+  "name": "oil-empire",
+  "version": "0.9.7",
+  "description": "Oil Empire",
+  "main": "main.js",
+  "author": "Oil Empire",
+  "license": "UNLICENSED",
+  "scripts": { "dist": "electron-builder --win portable --x64" },
+  "devDependencies": { "electron": "^33.4.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "com.oilempire.game",
+    "productName": "Oil Empire",
+    "files": ["main.js", "index.html", "icon.png"],
+    "directories": { "output": "dist" },
+    "win": { "target": [{ "target": "portable", "arch": ["x64"] }], "icon": "icon.png", "artifactName": "OilEmpire-${version}.exe", "signAndEditExecutable": false }
+  }
+}
