@@ -1,0 +1,33 @@
+name: Build EXE
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Підготувати файли
+        shell: bash
+        run: |
+          mkdir pc
+          cp index.html pc/
+          cp main.js pc/
+          cp package-pc.json pc/package.json
+          cp icon-512.png pc/icon.png
+
+      - name: Зібрати EXE
+        working-directory: pc
+        run: |
+          npm install
+          npx electron-builder --win portable --x64 --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oil-empire-exe
+          path: pc/dist/*.exe
